@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Contexto de Voto</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Contexto de Voto</h1>
+    <p class="sub">Monta o contexto limpo e anonimizado para a LLM · os arquivos são processados só neste computador · nada é enviado nem salvo</p>
+  </div>
+  <div class="top-actions">
+    <button id="theme" class="btn ghost" type="button" title="Alternar tema">◐ Tema: automático</button>
+    <button id="reset" class="btn danger-ghost" type="button" title="Apaga todos os documentos e opções desta tela">Zerar tudo</button>
+  </div>
+</header>
+<div id="engine" class="engine" role="status" hidden></div>
+
+<main class="grid">
+  <!-- ================= Coluna documentos ================= -->
+  <section class="col">
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Adicionar arquivos">
+      <input id="file" type="file" multiple hidden
+        accept=".pdf,.docx,.docm,.doc,.odt,.rtf,.txt,.md,.html,.htm,.csv,.json,.xml">
+      <div class="drop-main">Arraste arquivos aqui ou <span class="link">clique para escolher</span></div>
+      <div class="drop-sub">PDF · DOCX · DOC · ODT · RTF · TXT · HTML — vários de uma vez</div>
+    </div>
+    <div class="row gap">
+      <button id="pasteToggle" class="btn ghost" type="button">+ Colar texto</button>
+      <span id="docCount" class="muted"></span>
+    </div>
+
+    <div id="pastePanel" class="card paste" hidden>
+      <input id="pasteName" class="input" placeholder="Nome (ex.: Sentença, Contrarrazões)">
+      <input id="pasteDesc" class="input" placeholder="Descrição (opcional)">
+      <textarea id="pasteText" class="input mono" rows="8" placeholder="Cole o texto aqui"></textarea>
+      <div class="row end gap">
+        <button id="pasteCancel" class="btn ghost" type="button">Cancelar</button>
+        <button id="pasteAdd" class="btn primary" type="button">Adicionar</button>
+      </div>
+    </div>
+
+    <ol id="docs" class="docs"></ol>
+    <div id="empty" class="empty">Nenhum documento ainda. Os arquivos aparecem aqui, na ordem em que vão para o contexto.</div>
+  </section>
+
+  <!-- ================= Coluna saída ================= -->
+  <section class="col">
+    <div class="card">
+      <div class="card-h">
+        <h2>Anonimização</h2>
+        <label class="switch"><input id="anon" type="checkbox" checked><span>Ativa</span></label>
+      </div>
+      <details class="cats">
+        <summary>Tipos de dado <span id="catSummary" class="muted"></span></summary>
+        <div id="cats" class="cat-grid"></div>
+      </details>
+      <label class="lbl" for="terms">Termos extras para anonimizar <span class="muted">(um por linha · opcional: <code>Banco XPTO = BANCO_REU</code>)</span></label>
+      <textarea id="terms" class="input mono" rows="3" placeholder="Fulano de Tal&#10;Empresa Exemplo = EMPRESA_AUTORA"></textarea>
+      <label class="check"><input id="preamble" type="checkbox" checked> Incluir cabeçalho de instruções para a LLM</label>
+    </div>
+
+    <details id="entBox" class="card ent" hidden>
+      <summary class="card-h"><h2>Dados encontrados <span id="entCount" class="pill"></span></h2><span class="muted">desmarque falsos positivos</span></summary>
+      <input id="entFilter" class="input" placeholder="Filtrar…">
+      <div id="ents" class="ents"></div>
+    </details>
+
+    <div class="card out">
+      <div class="card-h">
+        <h2>Contexto para a LLM</h2>
+        <span id="stats" class="muted"></span>
+      </div>
+      <label class="lbl" for="request">Pedido para a LLM <span class="muted">(opcional · vai no fim do contexto, onde o ChatGPT segue melhor)</span></label>
+      <textarea id="request" class="input" rows="2" placeholder="Ex.: Elabore a minuta do voto analisando as preliminares e o mérito da apelação."></textarea>
+      <div id="sizeWarn" class="warn" hidden></div>
+      <textarea id="output" class="input mono output" readonly placeholder="O contexto final aparece aqui."></textarea>
+      <div class="row gap end">
+        <span id="busy" class="muted" hidden>atualizando…</span>
+        <button id="copy" class="btn primary" type="button" disabled>Copiar contexto</button>
+      </div>
+    </div>
+
+    <details class="card">
+      <summary class="card-h"><h2>Restaurar dados na resposta</h2><span class="muted">troca os marcadores pelos dados originais</span></summary>
+      <textarea id="restoreIn" class="input mono" rows="6" placeholder="Cole aqui a resposta da LLM com [PESSOA_1], [CPF_1]…"></textarea>
+      <div class="row gap end">
+        <button id="restoreBtn" class="btn ghost" type="button">Restaurar</button>
+        <button id="restoreCopy" class="btn ghost" type="button" disabled>Copiar restaurado</button>
+      </div>
+      <textarea id="restoreOut" class="input mono" rows="6" readonly hidden></textarea>
+    </details>
+  </section>
+</main>
+
+<template id="docTpl">
+  <li class="doc">
+    <div class="doc-h">
+      <span class="num"></span>
+      <input class="input name" placeholder="Nome do documento">
+      <span class="badge kind"></span>
+      <div class="doc-actions">
+        <button class="icon up" type="button" title="Subir">↑</button>
+        <button class="icon down" type="button" title="Descer">↓</button>
+        <button class="icon del" type="button" title="Remover">✕</button>
+      </div>
+    </div>
+    <input class="input desc" placeholder="Descrição (opcional) — ex.: petição inicial do autor, fls. 1-30">
+    <div class="meta"></div>
+    <div class="chips"></div>
+    <details class="warn" hidden><summary></summary><ul></ul></details>
+    <details class="preview">
+      <summary>Ver / editar texto extraído</summary>
+      <textarea class="input mono" rows="10"></textarea>
+    </details>
+  </li>
+</template>
+
+<div id="toast" class="toast" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
