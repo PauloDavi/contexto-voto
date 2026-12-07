@@ -47,20 +47,27 @@ async function browserEngine() {
   const box = $("#engine");
   w.onmessage = (ev) => {
     const m = ev.data;
-    if ("status" in m) { box.textContent = m.status; box.hidden = !m.status; return; }
+    if ("status" in m) {
+      box.textContent = m.status; box.hidden = !m.status;
+      if (m.rede) document.body.dataset.rede = m.rede;
+      return;
+    }
     const res = waiting.get(m.id); waiting.delete(m.id);
     if (res) res(JSON.parse(m.json));
   };
-  w.onerror = () => {
+  const fail = () => {
     box.textContent = "Não foi possível carregar o motor neste navegador. Recarregue a página ou use um navegador atualizado.";
     box.hidden = false; box.classList.add("err");
   };
+  w.onerror = fail;
   const call = (msg, transfer) => new Promise((res) => { const id = ++n; waiting.set(id, res); w.postMessage({ ...msg, id }, transfer || []); });
   api.extract = async (blob, filename) => { const data = await blob.arrayBuffer(); return call({ op: "extract", name: filename, data }, [data]); };
   api.build = (body) => call({ op: "build", payload: JSON.stringify(body) });
   api.reset = () => call({ op: "reset" });
   document.body.dataset.engine = "navegador";
-  return call({ op: "categorias" });
+  const cats = await call({ op: "categorias" });
+  if (cats.error) { fail(); return {}; }
+  return cats;
 }
 
 async function init() {

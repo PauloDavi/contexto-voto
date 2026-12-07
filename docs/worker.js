@@ -32,7 +32,9 @@ const ready = (async () => {
   for (const k of ["fetch", "XMLHttpRequest", "WebSocket", "EventSource", "importScripts", "WebTransport"]) {
     try { Object.defineProperty(self, k, { value: blocked, writable: false, configurable: false }); } catch (e) { /* segue */ }
   }
-  status("");
+  let off = false;
+  try { self.fetch(BASE); } catch (e) { off = true; }
+  self.postMessage({ status: "", rede: off ? "desligada" : "ativa" });
 })();
 
 self.onmessage = async (ev) => {
