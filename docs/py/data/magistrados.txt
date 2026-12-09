@@ -1,4 +1,5 @@
-# Ministros do STF, STJ e TST (nomes completos e nomes de uso). Fontes: listas públicas da Wikipédia (CC BY-SA 4.0) + complemento manual.
+# Ministros do STF, STJ e TST (nomes completos e de uso; listas públicas da Wikipédia, CC BY-SA 4.0, + complemento manual)
+# e desembargadores em atividade no TJMS (lista de antiguidade do site do tribunal, dez/2026).
 # Um nome por linha, minúsculo e sem acento. Acrescente aqui desembargadores e juízes do seu tribunal.
 adalicio nogueira
 adauto cardoso
@@ -19,8 +20,11 @@ aldir passarinho
 aldir passarinho junior
 alencar araripe
 alexandre agra belmonte
+alexandre aguiar bastos
 alexandre bernardino dos reis e silva
+alexandre branco pucci
 alexandre de moraes
+alexandre lima raslan
 alexandre luiz ramos
 alfredo buzaid
 alfredo pinto
@@ -34,10 +38,12 @@ alvaro goulart de oliveira
 alvaro moutinho ribeiro da costa
 amaral santos
 amaro cavalcanti
+amaury da silva kuklinski
 amaury rodrigues pinto junior
 americo brasiliense
 americo lobo
 americo luz
+ana carolina ali garcia
 andrade pinto
 andre alves pereira ribeiro e cirne
 andre cavalcanti
@@ -134,6 +140,7 @@ carlos augusto de oliveira figueiredo
 carlos ayres britto
 carlos britto
 carlos coqueijo torreao da costa
+carlos eduardo contar
 carlos fulgencio da cunha peixoto
 carlos madeira
 carlos maximiliano
@@ -153,6 +160,7 @@ castro nunes
 celio borja
 celso de mello
 cesar asfor rocha
+cezar luiz miozzo
 cezar peluso
 cid flaquer scartezzini
 cipriano jose veloso
@@ -183,6 +191,7 @@ djaci falcao
 domingos franciulli netto
 domingos vellasco
 dora maria da costa
+dorival renato pavan
 douglas alencar rodrigues
 edgar ribeiro sanches
 edgard costa
@@ -194,11 +203,15 @@ edson fachin
 edson vidigal
 eduardo andrade ribeiro de oliveira
 eduardo espinola
+eduardo machado rocha
 eduardo ribeiro
 eliana calmon
+elisabeth rosa baisch
+elizabete anache
 ellen gracie
 ellen gracie northfleet
 eloi rocha
+emerson cafure
 emmanoel pereira
 eneas galvao
 enrique ricardo lewandowski
@@ -213,6 +226,7 @@ evandro gueiros leite
 evandro lins
 evandro lins e silva
 evandro valadao
+fabio possik salamene
 faria lemos
 fatima nancy andrighi
 felix fischer
@@ -220,6 +234,7 @@ fernando eizo ono
 fernando goncalves
 fernando luis osorio
 fernando nobrega
+fernando paes de campos
 ferreira de resende
 figueiredo junior
 filadelfo de azevedo
@@ -263,6 +278,7 @@ gelson de azevedo
 geminiano da franca
 geraldo barreto sobral
 geraldo bezerra de menezes
+geraldo de almeida santiago
 geraldo montedonio bezerra de menezes
 geraldo sobral
 geraldo starling soares
@@ -305,7 +321,9 @@ inocencio marques de araujo gois
 isabel gallotti
 ives gandra da silva martins filho
 ives gandra martins filho
+jaceguara dantas da silva
 jacy garcia vieira
+jairo roberto de quadros
 jeronimo martiniano figueira de melo
 jesuino rissato
 jesus costa lima
@@ -331,6 +349,7 @@ joao jose de oliveira junqueira
 joao leitao de abreu
 joao lopes da silva couto
 joao luis alves
+joao maria los
 joao martins de carvalho mourao
 joao mendes
 joao mendes de almeida junior
@@ -355,11 +374,13 @@ joaquim tiburcio ferreira gomes
 joaquim vieira da silva e sousa
 joaquim xavier guimaraes natal
 joel ilan paciornik
+jonas hass silva junior
 jonas mello de carvalho
 jorge mussi
 jorge scartezzini
 jose ajuricaba da costa e silva
 jose albano fragoso
+jose ale ahmad netto
 jose antonio de magalhaes castro
 jose antonio de siqueira e silva
 jose antonio dias toffoli
@@ -377,6 +398,7 @@ jose de castro nunes
 jose de jesus
 jose de jesus filho
 jose delgado
+jose eduardo neder meneghelli
 jose fernandes dantas
 jose geraldo rodrigues de alckmin
 jose higino
@@ -428,12 +450,15 @@ luis osorio
 luis rafael mayer
 luis roberto barroso
 luiz alberto gurgel de faria
+luiz antonio cavassa de almeida
+luiz claudio bonassini da silva
 luiz edson fachin
 luiz fux
 luiz jose guimaraes falcao
 luiz philippe vieira de mello
 luiz philippe vieira de mello filho
 luiz roberto de rezende puech
+luiz tadeu barbosa silva
 luiz vicente cernicchiaro
 macedo soares
 manoel alves caldeira neto
@@ -453,9 +478,11 @@ manuel messias de leao
 manuel murtinho
 manuel pinto ribeiro pereira de sampaio
 manuel rodrigues vilares
+marcelo camara rasslan
 marcelo navarro ribeiro dantas
 marcelo pimentel
 marcio eurico vitral amaro
+marco andre nogueira hanson
 marco aurelio
 marco aurelio bellizze
 marco aurelio gastaldi buzzi
@@ -464,6 +491,7 @@ marco aurelio mello
 marco aurelio mendes de farias mello
 marco aurelio prates de macedo
 marco buzzi
+marcos jose de brito rodrigues
 maria cristina irigoyen peduzzi
 maria cristina peduzzi
 maria de assis calsing
@@ -496,6 +524,7 @@ muniz barreto
 nancy andrighi
 napoleao nunes maia filho
 nefi cordeiro
+nelio stabile
 nelson hungria
 nelson jobim
 neri da silveira
@@ -503,6 +532,7 @@ ney proenca doyle
 nilson naves
 nunes marques
 octavio gallotti
+odemilson roberto castro fassa
 og fernandes
 olavo bilac pinto
 olegario herculano de aquino e castro
@@ -521,6 +551,7 @@ otavio kelly
 ovidio fernandes trigo de loureiro
 ozeas mota
 pajehu macedo silva
+paulo alberto de oliveira
 paulo brossard
 paulo costa leite
 paulo de tarso sanseverino
@@ -575,14 +606,17 @@ ronaldo jose lopes leal
 rosa maria weber
 rosa maria weber candiota da rosa
 rosa weber
+ruy celso barbosa florence
 ruy rosado de aguiar
 salvio de figueiredo
 salvio de figueiredo teixeira
+sandra regina da silva ribeiro artioli
 sebastiao de oliveira castro filho
 sebastiao eurico goncalves de lacerda
 sebastiao lacerda
 sebastiao reis junior
 sepulveda pertence
+sergio fernandes martins
 sergio kukina
 sergio pinto martins
 sidnei beneti
@@ -611,13 +645,16 @@ victor nunes leal
 vieira de mello filho
 vilas boas
 villas boas cueva
+vilson bertelli
 viriato bandeira duarte
 visconde de sabara
 viveiros de castro
+vladimir abreu da silva
 wagner antonio pimenta
 waldemar falcao
 waldemar pedrosa
 waldemar zveiter
+waldir marques
 walmir oliveira da costa
 washington bolivar
 washington bolivar de brito
@@ -625,3 +662,4 @@ washington de oliveira
 washington osorio de oliveira
 william patterson
 xavier de albuquerque
+zaloar murat martins de souza

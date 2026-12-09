@@ -89,8 +89,9 @@ mesmo assim, ou desligue a regra em *Tipos de dado*. Um nome é tratado como mag
 
 - vem logo depois de um título ("Rel. Min.", "Ministra", "Des.", "Desembargadora Federal", "Juiz de Direito",
   "Relator:") ou logo antes de "– Relator"; ou
-- está em `docs/py/data/magistrados.txt` (625 nomes de ministros do STF, STJ e TST, tirados das listas públicas
-  da Wikipédia mais os nomes de uso) **e** aparece em formato de citação (seguido de Turma, Seção, Câmara,
+- está em `docs/py/data/magistrados.txt` (662 nomes: ministros do STF, STJ e TST, das listas públicas da
+  Wikipédia mais os nomes de uso, e os 37 desembargadores em atividade no TJMS, da lista de antiguidade do
+  tribunal em dez/2026) **e** aparece em formato de citação (seguido de Turma, Seção, Câmara,
   Plenário, "julgado em", DJe). Só constar da base não basta, porque há ministros com nomes comuns
   (ex.: "Antonio Carlos Ferreira") que poderiam ser de uma parte.
 

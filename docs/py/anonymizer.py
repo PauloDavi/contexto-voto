@@ -322,13 +322,13 @@ _HONORIFIC = re.compile(
 # Título de magistrado logo antes do nome ("Rel. Min.", "Desembargadora", "Juiz Federal Convocado")
 _MAG_BEFORE = re.compile(
     r"(?:\b(?:Min(?:istr[oa])?|Des(?:embargador(?:a)?|a)?|Ju[ií]z(?:a)?|Magistrad[oa]|Relator(?:a)?|Rel|Revisor(?:a)?)"
-    r"(?:\.|ª|º|\(a\))*"
+    r"(?:\.|ª|º|\s?\(a\))*"
     r"(?:\s+(?:Federal|de\s+Direito|do\s+Trabalho|Convocad[oa]|Substitut[oa]|Presidente|designad[oa]|p/\s*(?:o\s+)?ac[óo]rd[ãa]o|d[oa]\s+(?:processo|ac[óo]rd[ãa]o|feito|recurso|caso)|"
     r"para\s+(?:o\s+)?ac[óo]rd[ãa]o|Dr\.?|Dra\.?))*\s*[:,]?\s*)+$", re.I)
 # Depois do nome: "– Relator", "(Relatora)" ou, para nomes da base, o órgão julgador / data do julgamento
 _MAG_AFTER = re.compile(r"\s*[-–—,(]\s*(?:Relator(?:a)?|Revisor(?:a)?|Vogal|Presidente)\b(?!\s+(?:d[aeo]s?)\s)", re.I)
 _CITE_AFTER = re.compile(
-    r".{0,60}?\b(?:Turma|Se[çc][ãa]o|C[âa]mara|Plen[áa]rio|Tribunal\s+Pleno|Corte\s+Especial|julgad[oa]|j\.\s*(?:em\s*)?\d|DJe?\b)",
+    r".{0,60}?\b(?:Turma|Se[çc][ãa]o|C[âa]mara|Plen[áa]rio|Tribunal\s+Pleno|Corte\s+Especial|julgad[oa]|j[.:]\s*(?:em\s*)?\d|DJe?\b)",
     re.I)
 
 
@@ -611,8 +611,9 @@ def anonymize_docs(docs, enabled=None, custom_raw="", ignored=(), included=()):
             return False
         if k in mags:
             return True
-        # mesma pessoa citada com mais ou menos sobrenomes
-        if len(toks) >= 2 and any(toks <= o or (len(o) >= 2 and o <= toks) for o in mag_toks):
+        # mesmo magistrado citado com menos sobrenomes ("Cármen Lúcia" depois de "Cármen Lúcia Antunes Rocha").
+        # O contrário não vale: "Ana Lima Souza" pode ser uma parte, e não a juíza "Ana Lima".
+        if len(toks) >= 2 and any(toks <= o for o in mag_toks):
             mags[k] = re.sub(r"\s+", " ", s.text)
             return True
         return False
