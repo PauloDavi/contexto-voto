@@ -353,8 +353,10 @@ function renderEntities() {
   const box = $("#ents"); box.innerHTML = "";
   $("#entBox").hidden = !ents.length;
   const active = ents.filter((e) => !e.ignored).length;
-  const sugg = ents.filter((e) => e.suggested && e.ignored).length;
-  $("#entCount").textContent = ents.length ? `${active} anonimizados` + (sugg ? ` · ${sugg} possíveis` : "") : "";
+  const mags = ents.filter((e) => e.magistrado).length;
+  const sugg = ents.filter((e) => e.suggested && e.ignored && !e.magistrado).length;
+  $("#entCount").textContent = ents.length
+    ? `${active} anonimizados` + (mags ? ` · ${mags} magistrados mantidos` : "") + (sugg ? ` · ${sugg} possíveis` : "") : "";
   const f = $("#entFilter").value.trim().toLowerCase();
   let group = null;
   for (const e of ents) {
@@ -366,7 +368,7 @@ function renderEntities() {
     const row = document.createElement("label");
     row.className = "ent-row" + (e.ignored ? " off" : "") + (e.suggested ? " sug" : "");
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !e.ignored;
-    cb.title = "Desmarque para NÃO anonimizar este item";
+    cb.title = e.magistrado ? "Marque para anonimizar este nome também" : "Desmarque para NÃO anonimizar este item";
     cb.addEventListener("change", () => {
       if (e.suggested) { if (cb.checked) state.included.add(e.key); else state.included.delete(e.key); }
       else if (cb.checked) state.ignored.delete(e.key); else state.ignored.add(e.key);

@@ -3,7 +3,7 @@
 // Todos os arquivos vêm do próprio site; depois de carregado, o acesso à rede deste worker é desligado.
 const BASE = new URL(".", self.location.href).href;
 const PY = ["textclean.py", "extractors.py", "anonymizer.py", "builder.py", "web.py"];
-const DATA = ["nomes_ibge.txt", "sobrenomes_ibge.txt"];
+const DATA = ["nomes_ibge.txt", "sobrenomes_ibge.txt", "magistrados.txt"];
 let web = null;
 
 function status(text) { self.postMessage({ status: text }); }

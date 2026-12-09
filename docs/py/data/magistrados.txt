@@ -1,0 +1,627 @@
+# Ministros do STF, STJ e TST (nomes completos e nomes de uso). Fontes: listas públicas da Wikipédia (CC BY-SA 4.0) + complemento manual.
+# Um nome por linha, minúsculo e sem acento. Acrescente aqui desembargadores e juízes do seu tribunal.
+adalicio nogueira
+adauto cardoso
+adauto lucio cardoso
+adhemar maciel
+adolfo augusto olinto
+adriano jose leal
+adriano jose leal filho
+afonso artur de almeida albuquerque
+afranio vilela
+agostinho marques perdigao malheiros
+agostinho petra de bittencourt
+alberto luiz bresciani de fontan pereira
+alberto torres
+albino jose barbosa de oliveira
+aldilio tostes malta
+aldir passarinho
+aldir passarinho junior
+alencar araripe
+alexandre agra belmonte
+alexandre bernardino dos reis e silva
+alexandre de moraes
+alexandre luiz ramos
+alfredo buzaid
+alfredo pinto
+aliomar baleeiro
+alirio sales coelho
+alirio salles coelho
+almir pazzianotto pinto
+aloysio correa da veiga
+aloysio silva correa da veiga
+alvaro goulart de oliveira
+alvaro moutinho ribeiro da costa
+amaral santos
+amaro cavalcanti
+amaury rodrigues pinto junior
+americo brasiliense
+americo lobo
+americo luz
+andrade pinto
+andre alves pereira ribeiro e cirne
+andre cavalcanti
+andre luiz de almeida mendonca
+andre mendonca
+anfilofio de carvalho
+anibal freire
+anibal freire da fonseca
+anselmo santiago
+antonio augusto cardoso de castro
+antonio augusto da silva
+antonio augusto ribeiro de almeida
+antonio bento de faria
+antonio buarque de lima
+antonio carlos ferreira
+antonio cerqueira lima
+antonio da costa pinto
+antonio da silva teles
+antonio de padua ribeiro
+antonio de sousa martins
+antonio de sousa mendes junior
+antonio francisco carvalhal
+antonio francisco de azevedo
+antonio gerardo curado de meneses
+antonio goncalves de carvalho
+antonio goncalves de oliveira
+antonio herman benjamin
+antonio inacio de azevedo
+antonio joaquim de macedo soares
+antonio joaquim pires de carvalho e albuquerque
+antonio jose da veiga
+antonio jose de barros levenhagen
+antonio jose de carvalho chaves
+antonio jose de miranda
+antonio lamarca
+antonio luis figueira pereira da cunha
+antonio martins vilas boas
+antonio neder
+antonio paulino limpo de abreu
+antonio pereira barreto pedroso
+antonio pinto chichorro da gama
+antonio rodrigues fernandes braga
+antonio saldanha palheiro
+antonio simoes da silva
+antonio torreao braz
+aquino e castro
+ari pargendler
+armando de alencar
+armando de brito
+armando rollemberg
+arnaldo esteves lima
+arnaldo lopes sussekind
+arthur ribeiro
+artur ribeiro de oliveira
+ary de azevedo franco
+ary franco
+assis toledo
+assusete magalhaes
+astolfo serra
+ataulfo de paiva
+athos carneiro
+augusto cesar leite de carvalho
+augusto olimpio viveiros de castro
+augusto olinto
+ayres britto
+barao de lucena
+barao de pereira franco
+barao de sobral
+barata ribeiro
+barros barreto
+barros monteiro
+barros pimentel
+benedito goncalves
+bento de faria
+bento lisboa
+bento luis de oliveira lisboa
+bernardino ferreira
+bernardino ferreira da silva
+bilac pinto
+breno medeiros
+caetano jose da silva santiago
+caetano vicente de almeida junior
+candido jose de araujo viana
+candido mota
+candido mota filho
+canuto saraiva
+cardoso de castro
+cardoso ribeiro
+carlos alberto barata silva
+carlos alberto madeira
+carlos alberto menezes direito
+carlos alberto reis de paula
+carlos augusto de oliveira figueiredo
+carlos ayres britto
+carlos britto
+carlos coqueijo torreao da costa
+carlos fulgencio da cunha peixoto
+carlos madeira
+carlos maximiliano
+carlos medeiros
+carlos pires brandao
+carlos thibau
+carlos thompson flores
+carlos velloso
+carmen lucia
+carmen lucia antunes rocha
+carolino de leoni ramos
+carvalho mourao
+cassiano spiridiao de melo matos
+castro filho
+castro meira
+castro nunes
+celio borja
+celso de mello
+cesar asfor rocha
+cezar peluso
+cid flaquer scartezzini
+cipriano jose veloso
+claudio brandao
+claudio santos
+clovis ramalhete
+cnea cimini moreira de oliveira
+coelho e campos
+cordeiro guerra
+cornelio ferreira franca
+costa barradas
+costa manso
+cristiano zanin
+cristiano zanin martins
+cunha melo
+cunha peixoto
+custodio manuel da silva guimaraes
+daniela teixeira
+decio miranda
+delaide alves miranda arantes
+delaide miranda arantes
+delfim moreira junior
+democrito ramos reinaldo
+denise arruda
+dias toffoli
+dias trindade
+djaci falcao
+domingos franciulli netto
+domingos vellasco
+dora maria da costa
+douglas alencar rodrigues
+edgar ribeiro sanches
+edgard costa
+edgard de oliveira lima
+edmundo lins
+edmundo muniz barreto
+edmundo pereira lins
+edson fachin
+edson vidigal
+eduardo andrade ribeiro de oliveira
+eduardo espinola
+eduardo ribeiro
+eliana calmon
+ellen gracie
+ellen gracie northfleet
+eloi rocha
+emmanoel pereira
+eneas galvao
+enrique ricardo lewandowski
+epitacio pessoa
+ermes pedro pedrassani
+ernesto ferreira franca
+eros grau
+eros roberto grau
+esperidiao eloi de barros pimentel
+eusebio de queiros coutinho da silva
+evandro gueiros leite
+evandro lins
+evandro lins e silva
+evandro valadao
+faria lemos
+fatima nancy andrighi
+felix fischer
+fernando eizo ono
+fernando goncalves
+fernando luis osorio
+fernando nobrega
+ferreira de resende
+figueiredo junior
+filadelfo de azevedo
+filadelfo e azevedo
+firmino antonio da silva whitaker filho
+firmino paz
+firmino pereira monteiro
+firmino whitaker
+flavio dino
+fontes de alencar
+francisco alberto teixeira de aragao
+francisco balthazar da silveira
+francisco cardoso ribeiro
+francisco carneiro de campos
+francisco claudio de almeida santos
+francisco de assis toledo
+francisco de faria lemos
+francisco de paula cerqueira leite
+francisco de paula ferreira de rezende
+francisco de paula pereira duarte
+francisco dias trindade
+francisco domingues da silva
+francisco falcao
+francisco fausto paula de medeiros
+francisco gomes de campos
+francisco jorge monteiro
+francisco jose alves carneiro
+francisco jose de freitas
+francisco maria de freitas e albuquerque
+francisco mariani
+francisco pecanha martins
+francisco rezek
+francisco soares bernardes de gouveia
+francisco tavares da cunha melo
+francisco xavier de albuquerque
+franciulli netto
+frederico de barros barreto
+freitas henriques
+garcia vieira
+gelson de azevedo
+geminiano da franca
+geraldo barreto sobral
+geraldo bezerra de menezes
+geraldo montedonio bezerra de menezes
+geraldo sobral
+geraldo starling soares
+gilmar ferreira mendes
+gilmar mendes
+gilson dipp
+godofredo cunha
+godofredo xavier da cunha
+goncalves de carvalho
+goncalves de oliveira
+goulart de oliveira
+guilherme augusto caputo bastos
+guilherme caputo bastos
+guimaraes natal
+gurgel de faria
+hahnemann guimaraes
+hamilton carvalhido
+heitor de sousa
+helio mosimann
+helio quaglia barbosa
+henrique pereira de lucena
+herculano de freitas
+herman benjamin
+hermenegildo de barros
+hermenegildo rodrigues de barros
+hermes lima
+herminio do espirito santo
+herminio francisco do espirito santo
+hildebrando bisaglia
+horacio raymundo de senna pires
+hugo carlos scheuermann
+humberto gomes de barros
+humberto martins
+hylo bezerra gurgel
+ildelio martins
+ilmar galvao
+inacio jose de mendonca uchoa
+indalecio gomes neto
+inocencio marques de araujo gois
+isabel gallotti
+ives gandra da silva martins filho
+ives gandra martins filho
+jacy garcia vieira
+jeronimo martiniano figueira de melo
+jesuino rissato
+jesus costa lima
+joao americo de souza
+joao antonio de araujo freitas henriques
+joao antonio de vasconcelos
+joao antonio rodrigues de carvalho
+joao baptista cordeiro guerra
+joao barbalho
+joao barbalho uchoa cavalcanti
+joao batista brito pereira
+joao batista goncalves campos
+joao carlos leal
+joao de lima teixeira
+joao de medeiros gomes
+joao evangelista de negreiros saiao lobato
+joao gomes de campos
+joao joaquim da silva
+joao jose da veiga
+joao jose de almeida couto
+joao jose de andrade pinto
+joao jose de oliveira junqueira
+joao leitao de abreu
+joao lopes da silva couto
+joao luis alves
+joao martins de carvalho mourao
+joao mendes
+joao mendes de almeida junior
+joao oreste dalazen
+joao otavio de noronha
+joao otavio noronha
+joao pedro
+joao pedro belfort vieira
+joaquim antunes de figueiredo junior
+joaquim barbosa
+joaquim caetano da silva guimaraes
+joaquim da costa barradas
+joaquim de toledo piza e almeida
+joaquim faria
+joaquim francisco de faria
+joaquim francisco goncalves ponce de leao
+joaquim jose pinheiro de vasconcelos
+joaquim marcelino de brito
+joaquim maximo de carvalho junior
+joaquim pedro vilaca
+joaquim tiburcio ferreira gomes
+joaquim vieira da silva e sousa
+joaquim xavier guimaraes natal
+joel ilan paciornik
+jonas mello de carvalho
+jorge mussi
+jorge scartezzini
+jose ajuricaba da costa e silva
+jose albano fragoso
+jose antonio de magalhaes castro
+jose antonio de siqueira e silva
+jose antonio dias toffoli
+jose arnaldo da fonseca
+jose ascenco da costa ferreira
+jose augusto delgado
+jose baptista de lisboa
+jose bernardo de figueiredo
+jose candido de carvalho filho
+jose celso de mello filho
+jose da cruz ferreira
+jose de assis mascarenhas
+jose de castro meira
+jose de castro nunes
+jose de jesus
+jose de jesus filho
+jose delgado
+jose fernandes dantas
+jose geraldo rodrigues de alckmin
+jose higino
+jose higino duarte pereira
+jose inacio accioli de vasconcelos
+jose julio de albuquerque barros
+jose linhares
+jose luciano de castilho pereira
+jose luiz vasconcellos
+jose maria de sales gameiro de mendonca pecanha
+jose mariani
+jose matoso de andrade camara
+jose paulo de figueiroa nabuco araujo
+jose pereira da costa mota
+jose pereira da graca
+jose ricardo da costa aguiar de andrada
+jose roberto freire pimenta
+jose simpliciano fontes de faria fernandes
+jose soriano de sousa filho
+jose tavares bastos
+julio de carvalho barata
+kassio nunes marques
+katia arruda
+katia magalhaes arruda
+lafayette de andrada
+laudo de camargo
+laurita vaz
+lazaro guimaraes
+leitao de abreu
+lelio bentes correa
+leoni ramos
+leopoldo cesar de miranda lima filho
+leopoldo de arruda raposo
+lopo coelho
+lopo de carvalho coelho
+lourenco jose da silva santiago
+lucas antonio monteiro de barros
+lucio de mendonca
+luis antonio pereira franco
+luis barbosa accioli de brito
+luis carlos de paiva teixeira
+luis correia de queiros barros
+luis felipe salomao
+luis gallotti
+luis gonzaga de brito guerra
+luis joaquim duque estrada furtado de mendonca
+luis jose de sampaio
+luis osorio
+luis rafael mayer
+luis roberto barroso
+luiz alberto gurgel de faria
+luiz edson fachin
+luiz fux
+luiz jose guimaraes falcao
+luiz philippe vieira de mello
+luiz philippe vieira de mello filho
+luiz roberto de rezende puech
+luiz vicente cernicchiaro
+macedo soares
+manoel alves caldeira neto
+manoel mendes de freitas
+manuel da costa manso
+manuel de jesus valdetaro
+manuel dos santos martins valasques
+manuel elisario de castro menezes
+manuel espindola
+manuel filipe monteiro
+manuel inacio cavalcanti de lacerda
+manuel jose de freitas travassos
+manuel jose espinola junior
+manuel jose murtinho
+manuel machado nunes
+manuel messias de leao
+manuel murtinho
+manuel pinto ribeiro pereira de sampaio
+manuel rodrigues vilares
+marcelo navarro ribeiro dantas
+marcelo pimentel
+marcio eurico vitral amaro
+marco aurelio
+marco aurelio bellizze
+marco aurelio gastaldi buzzi
+marco aurelio giacomini
+marco aurelio mello
+marco aurelio mendes de farias mello
+marco aurelio prates de macedo
+marco buzzi
+maria cristina irigoyen peduzzi
+maria cristina peduzzi
+maria de assis calsing
+maria isabel gallotti
+maria marluce caldas
+maria thereza de assis moura
+mario guimaraes
+mario lopes de oliveira
+marluce caldas
+massami uyeda
+mauricio correa
+mauricio godinho delgado
+mauricio jose godinho delgado
+mauro campbell
+mauro campbell marques
+mendonca uchoa
+menezes direito
+messod azulay
+messod azulay neto
+miguel ferrante
+miguel joaquim de castro mascarenhas
+milton de moura franca
+milton luiz pereira
+milton pereira
+moacyr amaral santos
+moreira alves
+moura ribeiro
+mozart victor russomano
+muniz barreto
+nancy andrighi
+napoleao nunes maia filho
+nefi cordeiro
+nelson hungria
+nelson jobim
+neri da silveira
+ney proenca doyle
+nilson naves
+nunes marques
+octavio gallotti
+og fernandes
+olavo bilac pinto
+olegario herculano de aquino e castro
+olindo menezes
+oliveira figueiredo
+oliveira ribeiro
+orlando teixeira da costa
+orozimbo nonato
+oscar correa
+oscar correia
+oscar dias correia
+oscar saraiva
+osvaldo trigueiro
+otavio de almeida toledo
+otavio kelly
+ovidio fernandes trigo de loureiro
+ozeas mota
+pajehu macedo silva
+paulo brossard
+paulo costa leite
+paulo de tarso sanseverino
+paulo dias de moura ribeiro
+paulo gallotti
+paulo medina
+paulo sergio domingues
+pedro antonio de oliveira ribeiro
+pedro chaves
+pedro da rocha acioli
+pedro dos santos
+pedro joaquim dos santos
+pedro lessa
+pedro machado de miranda malheiros
+pedro mibielli
+pedro paulo teixeira manus
+pedro rodovalho marcondes chaves
+pedro soares munoz
+percival godoy ilha
+pindaiba de matos
+pires e albuquerque
+piza e almeida
+plinio casado
+plinio de castro casado
+prado kelly
+queiros barros
+rafael mayer
+ranor thales barbosa da silva
+raphael de barros monteiro
+raphael de barros monteiro filho
+raul araujo
+raymundo de souza moura
+regina helena costa
+renato de lacerda paiva
+renato gomes machado
+reynaldo soares da fonseca
+ribeiro da costa
+ribeiro dantas
+ribeiro de almeida
+ricardo lewandowski
+ricardo villas boas cueva
+rider nogueira de brito
+roberto barroso
+rocha lagoa
+rodrigo otavio
+rodrigues alckmin
+rogerio schietti
+rogerio schietti cruz
+romildo bueno de souza
+romulo gomes cardim
+ronaldo jose lopes leal
+rosa maria weber
+rosa maria weber candiota da rosa
+rosa weber
+ruy rosado de aguiar
+salvio de figueiredo
+salvio de figueiredo teixeira
+sebastiao de oliveira castro filho
+sebastiao eurico goncalves de lacerda
+sebastiao lacerda
+sebastiao reis junior
+sepulveda pertence
+sergio kukina
+sergio pinto martins
+sidnei beneti
+silverio fernandes de araujo jorge
+soares munoz
+soriano de sousa
+sousa martins
+sousa mendes
+sydney sanches
+teodoro silva santos
+teori albino zavascki
+teori zavascki
+thelio da costa monteiro
+themistocles cavalcanti
+thompson flores
+tiburcio valeriano da silva tavares
+tomas antonio maciel monteiro
+trigo de loureiro
+tristao de alencar araripe
+ubaldino do amaral
+ursulino santos filho
+valdir righetto
+vantuil abdala
+vicente leal de araujo
+victor nunes leal
+vieira de mello filho
+vilas boas
+villas boas cueva
+viriato bandeira duarte
+visconde de sabara
+viveiros de castro
+wagner antonio pimenta
+waldemar falcao
+waldemar pedrosa
+waldemar zveiter
+walmir oliveira da costa
+washington bolivar
+washington bolivar de brito
+washington de oliveira
+washington osorio de oliveira
+william patterson
+xavier de albuquerque

@@ -83,6 +83,24 @@ só uma pessoa tem aquele prenome, recebem o mesmo marcador. Sequências que nã
 como **possíveis nomes**, desmarcadas: marque as que forem nomes. A exigência pode ser desligada em
 *Tipos de dado*.
 
+**Magistrados não são anonimizados.** Nomes de ministros, desembargadores e juízes citados em jurisprudência
+ficam no texto e aparecem na lista em *Magistrados (mantidos no texto)*; marque um deles para anonimizá-lo
+mesmo assim, ou desligue a regra em *Tipos de dado*. Um nome é tratado como magistrado quando:
+
+- vem logo depois de um título ("Rel. Min.", "Ministra", "Des.", "Desembargadora Federal", "Juiz de Direito",
+  "Relator:") ou logo antes de "– Relator"; ou
+- está em `docs/py/data/magistrados.txt` (625 nomes de ministros do STF, STJ e TST, tirados das listas públicas
+  da Wikipédia mais os nomes de uso) **e** aparece em formato de citação (seguido de Turma, Seção, Câmara,
+  Plenário, "julgado em", DJe). Só constar da base não basta, porque há ministros com nomes comuns
+  (ex.: "Antonio Carlos Ferreira") que poderiam ser de uma parte.
+
+Depois de reconhecido uma vez, o mesmo nome é mantido em todos os documentos. Para incluir desembargadores e
+juízes do seu tribunal na base, acrescente uma linha por nome no arquivo (minúsculas, sem acento).
+
+Telefones são reconhecidos com ou sem DDD e com qualquer separador (`67.3318-4700`, `(67) 3318 4700`,
+`+55 67 99999-8888`, `3318-4700`, `0800 647 1234`). Endereços vão do logradouro até o CEP ou "Cidade (UF)"
+quando vierem em seguida (`Av. Mato Grosso, 4.700. Carandá Bosque. CEP 79031-001. Campo Grande (MS)`).
+
 A detecção de nomes é heurística: **sempre revise a lista e use os termos extras** para o que faltar.
 
 ## Formato e ChatGPT

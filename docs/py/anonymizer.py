@@ -32,6 +32,7 @@ CATEGORIES = {
     "MATRICULA": "Matrículas (imóvel, funcional)",
     "IP": "Endereços IP",
     "NOMES_IBGE": "Nomes: exigir prenome ou sobrenome das listas do IBGE",
+    "MAGISTRADOS": "Nomes: não anonimizar magistrados (ministros, desembargadores, juízes)",
     "TERMO": "Termos adicionados manualmente",
 }
 DEFAULT_ON = {k: True for k in CATEGORIES}
@@ -115,6 +116,16 @@ _add("DOCUMENTO", r"\b(?:CNH|PIS|PASEP|NIT|PIS/PASEP|CTPS|t[íi]tulo de eleitor|
 _add("TELEFONE", r"(?:\+?55\s?)?\(\d{2}\)\s?9?\s?\d{4}[-.\s]?\d{4}\b")
 _add("TELEFONE", r"(?:\+55\s?)?\b\d{2}\s9\d{4}[-.\s]?\d{4}\b")
 _add("TELEFONE", r"\b9\d{4}-\d{4}\b")
+_DDD = r"[1-9][1-9]"
+# DDD com qualquer separador: 67.3318-4700, 67 3318 4700, 67-99999-8888, 067 3318.4700, +55 67 3318-4700
+_add("TELEFONE", r"(?<![\d.,/\-])(?:\+?55[\s.\-]?)?\(?0?(?:xx)?" + _DDD + r"\)?[\s.\-]\s?(?:9[\s.]?)?[2-9]\d{3}[\s.\-]\d{4}(?![\d/\-]|\.\d)")
+_add("TELEFONE", r"(?<![\d.,/\-])(?:\+?55[\s.\-]?)?\(0?(?:xx)?" + _DDD + r"\)\s?9?\d{8}(?!\d)")
+# fixo sem DDD (3318-4700); intervalos de anos (2019-2020) ficam de fora
+_add("TELEFONE", r"(?<![\d.,/\-])[2-5]\d{3}-\d{4}(?![\d/\-]|\.\d)",
+     check=lambda m: not re.fullmatch(r"(?:19|20)\d\d-(?:19|20)\d\d", m))
+_add("TELEFONE", r"\b0[358]00[\s.\-]?\d{3}[\s.\-]?\d{4}\b")
+_add("TELEFONE", r"\b(?:tel(?:efone)?s?|cel(?:ular)?|fones?|fax|whats(?:app)?|zap|contato|ramal)\.?\s*(?:/\s*fax\s*)?:?\s*"
+                 r"((?:\+?55[\s.\-]?)?\(?0?" + _DDD + r"\)?[\s.\-]?\d{4,5}[-.\s]?\d{4}|\d{4,5}[-.\s]?\d{4})", group=1)
 _add("TELEFONE", r"\b(?:tel(?:efone)?|cel(?:ular)?|fone|whats(?:app)?|contato)\.?\s*:?\s*((?:\+?55\s?)?\(?\d{2}\)?\s?\d{4,5}[-.\s]?\d{4})",
      group=1)
 _add("CEP", r"\b\d{5}-\d{3}\b")
@@ -123,12 +134,25 @@ _add("CEP", r"\bCEP\s*:?\s*" + NUM + r"(\d{2}\.?\d{3}-?\d{3})\b", group=1)
 # Palavra com ponto só se for abreviação curta ("Dr.", "Cel."), para não atravessar frases.
 _ADDR_WORD = r"(?:[A-Za-zÀ-ÿ]{1,4}\.|[^\s,;.\n]+)"
 _add("ENDERECO",
-     r"\b(?:(?i:Rua|Avenida|Alameda|Travessa|Estrada|Rodovia|Pra[çc]a|Largo|Viela|Servid[ãa]o)"
-     r"|R\.(?![^\S\n]+(?:Senten|Decis|Ac[óo]rd|Despacho|Ju[íi]z))|Av\.|Al\.|Tv\.|Estr\.|Rod\.)"
+     r"\b(?:(?i:Rua|Avenida|Alameda|Travessa|Estrada|Rodovia|Pra[çc]a|Largo|Viela|Servid[ãa]o|Beco|Ladeira|Passagem|Via)"
+     r"|R\.(?![^\S\n]+(?:Senten|Decis|Ac[óo]rd|Despacho|Ju[íi]z))|Av\.|Avda?\.|Al\.|Tv\.|Trav\.|Estr\.|Rod\.|P[çc]a\.)"
      r"[^\S\n]+(?:(?i:d[aeo]s?)[^\S\n]+)?(?=[A-ZÀ-Þ0-9])" + _ADDR_WORD + r"(?:[^\S\n]+" + _ADDR_WORD + r"){0,8}?"
-     r"(?:,[^\S\n]*|[^\S\n]+)(?:(?i:n[º°o]\.?|n\.|n[úu]mero|km)[^\S\n]*)?\d+[A-Za-z]?\b"
+     r"(?:,[^\S\n]*|[^\S\n]+)(?:(?i:n[º°o]\.?|n\.|n[úu]mero|km)[^\S\n]*)?(?:\d{1,3}\.\d{3}\b|\d+[A-Za-z]?\b|(?i:s/?n[º°]?)(?![\w]))"
      r"(?i:\s*[,\-–]\s*(?:apto?\.?|apartamento|bloco|bl\.?|casa|sala|conj(?:unto)?\.?|lote|quadra|fundos)\s*[\w\-]+(?:\.[\w\-]+)*)*",
      flags=0)
+# Continuação do endereço: até 3 trechos (bairro, complemento) e, obrigatoriamente, um CEP ou "Cidade (UF)".
+_UF = "AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO"
+_A_SEP = r"[^\S\n]*[.,;\-–—/][^\S\n]*\n?[^\S\n]*"
+_A_SEG = (r"(?:(?i:bairro|b\.|jd\.|vl\.|pq\.|res\.)[^\S\n]*:?[^\S\n]*)?[A-ZÀ-Þ0-9][\wÀ-ÿ'’]*"
+          r"(?:[^\S\n]+(?:d[aeo]s?[^\S\n]+)?[A-ZÀ-Þ0-9][\wÀ-ÿ'’]*){0,4}")
+_A_CEP = r"(?i:CEP)[^\S\n]*:?[^\S\n]*\d{2}\.?\d{3}-?\d{3}"
+_A_CITY = _A_SEG + r"[^\S\n]*(?:\(|/|-|–|,)[^\S\n]*(?:" + _UF + r")\b\)?"
+_ADDR_TAIL = re.compile(
+    r"(?:" + _A_SEP + _A_SEG + r"){0,3}?"
+    r"(?:" + _A_SEP + _A_CEP + r"(?:" + _A_SEP + _A_CITY + r")?"
+    r"|" + _A_SEP + _A_CITY + r"(?:" + _A_SEP + _A_CEP + r")?)")
+# "Campo Grande (MS)", "Campo Grande/MS" sozinhos não são dado pessoal: só entram como parte de um endereço.
+
 _add("CONTA", r"\b(?:ag[êe]ncia|ag\.)\s*" + NUM + r"(\d{3,5}(?:-[\dXx])?)", group=1)
 _add("CONTA", r"\b(?:conta(?:\s+corrente|\s+poupan[çc]a|\s+salário)?|c/c|c\.c\.|cc)\s*" + NUM + r"(\d[\d.\-]{3,15}[\dXx])",
      group=1)
@@ -232,6 +256,19 @@ def _load_freq(filename):
 FIRST_FREQ = _load_freq("nomes_ibge.txt")
 SURNAME_FREQ = _load_freq("sobrenomes_ibge.txt")
 FIRST_NAMES = FIRST_FREQ          # compatibilidade
+
+
+def _load_names(filename):
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", filename)
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {" ".join(t for t in line.split() if t not in ("de", "da", "do", "das", "dos", "e"))
+                    for line in (x.strip() for x in f) if line and not line.startswith("#")}
+    except OSError:
+        return set()
+
+
+MAGISTRATES = _load_names("magistrados.txt")     # ministros do STF/STJ/TST (nomes completos e de uso)
 SURNAME_MIN_FREQ = 1000           # sobrenome "comum o bastante" para valer sem prenome
 
 
@@ -282,6 +319,27 @@ _CAPS_SEQ = re.compile(rf"(?<![\w])(?:{_CAPS_TOK})(?:{_SP}(?:{_CONN_UP}{_SP})?(?
 _HONORIFIC = re.compile(
     rf"\b(?:Sr|Sra|Srta|Dr|Dra|Des|Desa|Exmo|Exma|Prof|Profa|Min)\.?(?:ª|º)?{_SP}(?:a{_SP})?"
     rf"([{UP}][{LO}]+(?:{_SP}(?:{_CONN}{_SP})?[{UP}][{LO}]+)*)")
+# Título de magistrado logo antes do nome ("Rel. Min.", "Desembargadora", "Juiz Federal Convocado")
+_MAG_BEFORE = re.compile(
+    r"(?:\b(?:Min(?:istr[oa])?|Des(?:embargador(?:a)?|a)?|Ju[ií]z(?:a)?|Magistrad[oa]|Relator(?:a)?|Rel|Revisor(?:a)?)"
+    r"(?:\.|ª|º|\(a\))*"
+    r"(?:\s+(?:Federal|de\s+Direito|do\s+Trabalho|Convocad[oa]|Substitut[oa]|Presidente|designad[oa]|p/\s*(?:o\s+)?ac[óo]rd[ãa]o|d[oa]\s+(?:processo|ac[óo]rd[ãa]o|feito|recurso|caso)|"
+    r"para\s+(?:o\s+)?ac[óo]rd[ãa]o|Dr\.?|Dra\.?))*\s*[:,]?\s*)+$", re.I)
+# Depois do nome: "– Relator", "(Relatora)" ou, para nomes da base, o órgão julgador / data do julgamento
+_MAG_AFTER = re.compile(r"\s*[-–—,(]\s*(?:Relator(?:a)?|Revisor(?:a)?|Vogal|Presidente)\b(?!\s+(?:d[aeo]s?)\s)", re.I)
+_CITE_AFTER = re.compile(
+    r".{0,60}?\b(?:Turma|Se[çc][ãa]o|C[âa]mara|Plen[áa]rio|Tribunal\s+Pleno|Corte\s+Especial|julgad[oa]|j\.\s*(?:em\s*)?\d|DJe?\b)",
+    re.I)
+
+
+def _is_magistrate(text: str, s: int, e: int) -> bool:
+    """O nome em text[s:e] aparece como magistrado? (título antes, função depois, ou nome da base em citação)"""
+    if _MAG_BEFORE.search(text[max(0, s - 70):s]) or _MAG_AFTER.match(text, e):
+        return True
+    key = " ".join(t for t in norm_key(text[s:e]).split() if t not in CONNECTORS)
+    return key in MAGISTRATES and bool(_CITE_AFTER.match(text[e:e + 100].split("\n")[0]))
+
+
 _COMPANY = re.compile(
     rf"\b((?:[{UP}0-9][\w&'.\-]*{_SP}(?:(?:d[aeo]s?|e|&){_SP})?){{1,6}}"
     rf"(?:Ltda\.?|LTDA\.?|S/?A\.?|S\.A\.?|EIRELI|Eireli|ME|EPP|MEI|Cia\.?|S\.S\.?))(?![\w])")
@@ -351,6 +409,7 @@ class Span:
     priority: int = 0
     alias: str = None
     weak: bool = False
+    mag: bool = False
 
 
 @dataclass
@@ -439,6 +498,10 @@ def _detect(text: str, enabled: dict, custom_terms):
                 continue
             if check and not check(val):
                 continue
+            if cat == "ENDERECO":        # estende até o CEP ou "Cidade (UF)", quando vierem em seguida
+                t = _ADDR_TAIL.match(text, e)
+                if t:
+                    e, val = t.end(), text[s:t.end()]
             spans.append(Span(s, e, cat, val, 50))
 
     if enabled.get("EMPRESA", True):
@@ -454,11 +517,11 @@ def _detect(text: str, enabled: dict, custom_terms):
         for rx in (_TITLE_SEQ, _CAPS_SEQ):
             for m in rx.finditer(text):
                 for s, e, strong in _name_segments(text, m.start(), m.end(), protected):
-                    spans.append(Span(s, e, "PESSOA", text[s:e], 30, weak=not strong))
+                    spans.append(Span(s, e, "PESSOA", text[s:e], 30, weak=not strong, mag=_is_magistrate(text, s, e)))
         for m in _HONORIFIC.finditer(text):
             s, e = m.span(1)
             if not _is_stop(text[s:e].split()[0]):
-                spans.append(Span(s, e, "PESSOA", text[s:e], 35))
+                spans.append(Span(s, e, "PESSOA", text[s:e], 35, mag=_is_magistrate(text, s, e)))
     # termo manual dentro de um nome detectado ("Ana Clara" em "Ana Clara Ribeiro"): cobre o nome inteiro
     for t in [x for x in spans if x.cat == "TERMO"]:
         for o in spans:
@@ -528,21 +591,60 @@ def anonymize_docs(docs, enabled=None, custom_raw="", ignored=(), included=()):
 
     # 1ª passada: detectar
     raw = [detect(t, enabled, custom) for t in docs]
-    strong_toks = [_name_toks(s.text) for sp in raw for s in sp if s.cat == "PESSOA" and not s.weak]
+    # magistrados (ministros, desembargadores, juízes): ficam no texto, só aparecem na lista
+    mags = {}                 # chave -> texto
+    mag_toks = []
+    if enabled.get("MAGISTRADOS", True):
+        for sp in raw:
+            for s in sp:
+                if s.cat == "PESSOA" and s.mag:
+                    mags.setdefault(norm_key(s.text), re.sub(r"\s+", " ", s.text))
+        mag_toks = [_name_toks(t) for t in mags]
+
+    inc_toks = [_name_toks(k) for k in included]
+
+    def is_mag(s):
+        k = norm_key(s.text)
+        toks = _name_toks(s.text)
+        # o usuário mandou anonimizar este magistrado: vale também para pedaços do mesmo nome
+        if k in included or any(toks <= o for o in inc_toks):
+            return False
+        if k in mags:
+            return True
+        # mesma pessoa citada com mais ou menos sobrenomes
+        if len(toks) >= 2 and any(toks <= o or (len(o) >= 2 and o <= toks) for o in mag_toks):
+            mags[k] = re.sub(r"\s+", " ", s.text)
+            return True
+        return False
+
+    mag_count = {}
+    strong_toks = [_name_toks(s.text) for sp in raw for s in sp
+                   if s.cat == "PESSOA" and not s.weak and not (mags and is_mag(s))]
     suggestions = {}
     per_doc = []
     for sp in raw:
-        keep = []
+        keep, weak = [], []
         for s in sp:
+            if s.cat == "PESSOA" and mags and is_mag(s):
+                # continua na lista como trecho protegido: nada dentro dele é substituído
+                keep.append(Span(s.start, s.end, "MAGISTRADO", s.text, 48))
+                continue
             if s.cat == "PESSOA" and s.weak and strict:
                 k = norm_key(s.text)
                 toks = _name_toks(s.text)
                 # sobrenomes de alguém já identificado ("Souza Santos") entram direto
                 if not any(toks <= o for o in strong_toks) and k not in included:
-                    suggestions.setdefault(k, re.sub(r"\s+", " ", s.text))
+                    weak.append(s)
                     continue
             keep.append(s)
-        per_doc.append(resolve(keep))
+        done = resolve(keep)
+        per_doc.append(done)
+        starts = [x.start for x in done]
+        for s in weak:      # possível nome dentro de um endereço, empresa etc. já tratado não vira sugestão
+            i = bisect.bisect_right(starts, s.start) - 1
+            if (i >= 0 and done[i].end > s.start) or (i + 1 < len(done) and done[i + 1].start < s.end):
+                continue
+            suggestions.setdefault(norm_key(s.text), re.sub(r"\s+", " ", s.text))
 
     found_names = {}
     for sp in per_doc:
@@ -597,6 +699,10 @@ def anonymize_docs(docs, enabled=None, custom_raw="", ignored=(), included=()):
         out, pos = [], 0
         for s in spans:
             k = norm_key(s.text)
+            if s.cat == "MAGISTRADO":
+                mag_count[k] = mag_count.get(k, 0) + 1
+                mags.setdefault(k, re.sub(r"\s+", " ", s.text))
+                continue
             if k in ignored:
                 continue
             alias = (s.alias or aliases.get(k)) if s.cat == "TERMO" else None
@@ -619,6 +725,11 @@ def anonymize_docs(docs, enabled=None, custom_raw="", ignored=(), included=()):
     for k, ent in entities.items():
         ent["ignored"] = k in ignored
         ent["suggested"] = k in included
+    for k, n in mag_count.items():
+        if k not in entities:
+            entities[k] = {"key": k, "cat": "PESSOA", "label": "Magistrados (mantidos no texto, sem anonimizar)",
+                           "placeholder": "", "text": mags[k], "count": n, "ignored": True, "suggested": True,
+                           "magistrado": True}
     for k, txt in suggestions.items():
         if k not in entities:
             entities[k] = {"key": k, "cat": "PESSOA", "label": "Possíveis nomes (fora das listas do IBGE)",
@@ -629,6 +740,6 @@ def anonymize_docs(docs, enabled=None, custom_raw="", ignored=(), included=()):
         if e["placeholder"] and len(e["text"]) > len(mapping.get(e["placeholder"], "")):
             mapping[e["placeholder"]] = e["text"]
     order = list(CATEGORIES)
-    ents = sorted(entities.values(), key=lambda e: (order.index(e["cat"]), e.get("suggested") and e["ignored"],
+    ents = sorted(entities.values(), key=lambda e: (order.index(e["cat"]), e.get("suggested") and e["ignored"], not e.get("magistrado", False),
                                                     e["placeholder"] or "~", e["text"]))
     return results, ents, mapping
