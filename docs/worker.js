@@ -9,7 +9,7 @@ let web = null;
 function status(text) { self.postMessage({ status: text }); }
 
 async function get(path) {
-  const r = await fetch(BASE + path);
+  const r = await fetch(BASE + path, { cache: "no-cache" });   // revalida: não mistura versões após atualização
   if (!r.ok) throw new Error("não foi possível baixar " + path);
   return new Uint8Array(await r.arrayBuffer());
 }
